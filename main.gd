@@ -47,6 +47,7 @@ func create_pair(x, y):
 	zone.body_entered.connect(func(body):
 		if body == $Player and not game_over:
 			score += 1
+			speed = min(speed + 10, 400)
 			score_label.text = "Score: " + str(score)
 			zone.set_deferred("monitoring", false)
 	)
@@ -55,7 +56,7 @@ func _ready():
 	create_pair(700, 300)
 	score_label.position = Vector2(30, 30)
 	score_label.text = "Score: 0"
-	score_label.add_theme_font_override("font_size", 36)
+	score_label.add_theme_font_size_override("font_size", 36)
 	score_label.z_index = 10
 	add_child(score_label)
 	
