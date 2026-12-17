@@ -7,7 +7,7 @@ var game_over = false
 
 var obstacles = []
 var speed = 200
-var spwan_timer = 0.0
+var spawn_timer = 0.0
 
 func create_icicle(x, y, flipped = false):
 	var body = StaticBody2D.new()
@@ -16,6 +16,7 @@ func create_icicle(x, y, flipped = false):
 	
 	var sprite = Sprite2D.new()
 	sprite.texture = preload("res://icicle.png")
+	sprite.scale = Vector2(80, 400) / sprite.texture.get_size()
 	sprite.flip_v = flipped
 	body.add_child(sprite)
 	obstacles.append(body)
@@ -52,4 +53,9 @@ func create_pair(x, y):
 	
 func _ready():
 	create_pair(700, 300)
+	score_label.position = Vector2(30, 30)
+	score_label.text = "Score: 0"
+	score_label.add_theme_font_override("font_size", 36)
+	score_label.z_index = 10
+	add_child(score_label)
 	
