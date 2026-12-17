@@ -1,6 +1,5 @@
 extends Node2D
 
-
 var score = 0
 var score_label = Label.new()
 var game_over = false
@@ -40,23 +39,41 @@ func create_icicle(x, y, flipped = false):
 	body.add_child(sprite)
 	obstacles.append(body)
 	
-	var collision = CollisionShape2D.new()
-	var shape = RectangleShape2D.new()
+	var image = sprite.texture.get_image()
 	
-	shape.size = Vector2(80, 400)
-	collision.shape = shape
-	body.add_child(collision)
+	var bitmap = BitMap.new()
+	bitmap.create_from_image_alpha(image, 0.5)
+	
+	var polygons = bitmap.opaque_to_polygons(
+		Rect2i(Vector2i.ZERO,image.get_size()), 2.0
+	)
+	
+	for polygon in polygons:
+		var collision = CollisionPolygon2D.new()
+		var points = PackedVector2Array()
+
+		for point in polygon:
+			point -= sprite.texture.get_size() / 2
+			point *= sprite.scale
+
+			if flipped:
+				point.y *= -1
+
+			points.append(point)
+
+		collision.polygon = points
+		body.add_child(collision)
 	
 func create_pair(x, y):
-	create_icicle(x, y - 310, false)
-	create_icicle(x, y + 310, true)
+	create_icicle(x, y - 285, false)
+	create_icicle(x, y + 285, true)
 	var zone = Area2D.new()
 	zone.position = Vector2(x, y)
 
 	var collision = CollisionShape2D.new()
 	var shape = RectangleShape2D.new()
 
-	shape.size = Vector2(10, 220)
+	shape.size = Vector2(10, 170)
 	collision.shape = shape
 
 	zone.add_child(collision)
