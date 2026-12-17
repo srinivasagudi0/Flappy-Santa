@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://u6333tso307d"]
+
+[node name="IciclePair" type="Node2D" unique_id=660709898]
+
+[node name="topIcicle" type="StaticBody2D" parent="." unique_id=371036825]
+
+[node name="ColorRect" type="ColorRect" parent="topIcicle" unique_id=638856647]
+offset_left = -40.0
+offset_top = -200.0
+offset_bottom = 200.0
+color = Color(0.3503489, 0.4321206, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="topIcicle" unique_id=133037963]
