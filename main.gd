@@ -9,6 +9,25 @@ var obstacles = []
 var speed = 200
 var spawn_timer = 0.0
 
+func _physics_process(delta):
+	if game_over:
+		if Input.is_action_just_pressed("ui_accept"):
+			get_tree().reload_current_scene()
+		return
+
+	for obstacle in obstacles.duplicate():
+		obstacle.position.x -= speed * delta
+
+		if obstacle.position.x < -100:
+			obstacles.erase(obstacle)
+			obstacle.queue_free()
+
+	spawn_timer += delta
+
+	if spawn_timer >= 2.0:
+		create_pair(1200, randf_range(200, 440))
+		spawn_timer = 0.0
+
 func create_icicle(x, y, flipped = false):
 	var body = StaticBody2D.new()
 	body.position = Vector2(x, y )
@@ -59,4 +78,35 @@ func _ready():
 	score_label.add_theme_font_size_override("font_size", 36)
 	score_label.z_index = 10
 	add_child(score_label)
+	RenderingServer.set_default_clear_color(
+		Color("#102447")
+	)
+	position = Vector2.ZERO
+	create_barrier(0)
+	create_barrier(get_viewport_rect().size.y)
 	
+func end_game():
+	game_over = true
+	$Player.set_physics_process(false)
+	
+	score_label.text = "GAME OVER\n"
+	score_label.text += "Score "+ str(score)
+	score_label.text += "\nPress SPACE to restart"
+
+func create_barrier(y):
+	var width = get_viewport_rect().size.x
+	var body = StaticBody2D.new()
+	body.position = Vector2(width / 2, y)
+	add_child(body)
+
+	var collision = CollisionShape2D.new()
+	var shape = RectangleShape2D.new()
+	shape.size = Vector2(width, 40)
+	collision.shape = shape
+	body.add_child(collision)
+	
+	var ground = ColorRect.new()
+	ground.size = Vector2(width, 40)
+	ground.position = Vector2(-width/ 2, -20)
+	ground.color = Color("#BDEAFF")
+	body.add_child(ground)

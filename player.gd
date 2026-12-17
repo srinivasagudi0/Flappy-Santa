@@ -9,4 +9,7 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("ui_accept"):
 		velocity.y = flap_strngth
 	
-	move_and_slide()
+	var hit = move_and_collide(velocity * delta)
+	
+	if hit:
+		get_parent().end_game()
