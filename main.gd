@@ -5,14 +5,20 @@ var score = 0
 var score_label = Label.new()
 var game_over = false
 
+var obstacles = []
+var speed = 200
+var spwan_timer = 0.0
+
 func create_icicle(x, y, flipped = false):
 	var body = StaticBody2D.new()
 	body.position = Vector2(x, y )
 	add_child(body)
 	
 	var sprite = Sprite2D.new()
-	sprite.textutre = preload("res://icicle.png")
-	
+	sprite.texture = preload("res://icicle.png")
+	sprite.flip_v = flipped
+	body.add_child(sprite)
+	obstacles.append(body)
 	
 	var collision = CollisionShape2D.new()
 	var shape = RectangleShape2D.new()
@@ -24,9 +30,6 @@ func create_icicle(x, y, flipped = false):
 func create_pair(x, y):
 	create_icicle(x, y - 310, false)
 	create_icicle(x, y + 310, true)
-	
-func _ready():
-	create_pair(700, 300)
 	var zone = Area2D.new()
 	zone.position = Vector2(x, y)
 
@@ -46,3 +49,7 @@ func _ready():
 			score_label.text = "Score: " + str(score)
 			zone.set_deferred("monitoring", false)
 	)
+	
+func _ready():
+	create_pair(700, 300)
+	
