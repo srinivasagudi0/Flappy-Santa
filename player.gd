@@ -13,3 +13,7 @@ func _physics_process(delta):
 	
 	if hit:
 		get_parent().end_game()
+
+func _ready():
+	$Sprite2D.z_index = 5
+	$Sprite2D.visible = true
